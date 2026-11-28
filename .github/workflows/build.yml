@@ -1,4 +1,4 @@
-name: Lean build
+name: Lean build + axiom audit
 on:
   push: {branches: [main]}
   workflow_dispatch:
@@ -19,5 +19,13 @@ jobs:
           lake update
           lake exe cache get
           lake build
+      - name: axiom audit (no sorry / native_decide / custom axioms)
+        uses: leanprover/lean-action@v1
+        env:
+          LEAN_NUM_THREADS: "1"
+        with:
+          auto-config: false
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
       - name: verify theorem accepted
         run: cat Playground.lean
