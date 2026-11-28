@@ -1,11 +1,10 @@
 import Lake
 open Lake DSL
 
-package «playground» {}
+package playground
 
-@[inline]
-lean_lib Playground where
-  roots := #[`Playground]
+@[default_target]
+lean_lib Playground
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git"
