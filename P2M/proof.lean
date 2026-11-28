@@ -25,20 +25,73 @@ theorem trimmed_cofactorCoeff {I A : Type} [DecidableEq I] [AddCommMonoid A]
     intro a ha
     have ha' : a ⊆ restored := Finset.mem_powerset.mp ha
     have hcard : (pin ∪ a).card + residual.card ≤ limit := by
-      have h1 : (pin ∪ a).card ≤ pin.card + a.card := Finset.card_union_le _ _ _
+      have h1 : (pin ∪ a).card ≤ pin.card + a.card := Finset.card_union_le pin a
       have h2 : a.card ≤ restored.card := Finset.card_le_card ha'
       have h3 : residual.card ≤ (restored ∪ residual).card :=
-        Finset.card_le_card (Finset.subset_union_right _ _)
+        Finset.card_le_card (by simp)
       have h4 : pin.card + restored.card + residual.card
           ≤ pin.card + (restored ∪ residual).card := by
         have : restored.card + residual.card = (restored ∪ residual).card :=
-          (Finset.card_union_of_disjoint _ apart).symm
+          (Finset.card_union_of_disjoint apart).symm
         omega
       omega
     rw [valid (pin ∪ a) residual hcard]
   rw [Finset.sum_congr rfl (fun a ha => expand a ha)]
-  -- 双重和合并：∑_{a⊆R} ∑_{b⊆S} f(pin ∪ a ∪ b) = ∑_{c ⊆ R∪S} f(pin ∪ c)
-  rw [Finset.sum_comm] <;> skip
-  sorry
+  -- LHS: ∑_{a⊆R} ∑_{b⊆S} f((pin∪a)∪b) = ∑_{a⊆R} ∑_{b⊆S} f(pin∪(a∪b))
+  simp only [Finset.union_assoc]
+  -- RHS: ∑_{c⊆R∪S} f(pin∪c) = ∑_{a⊆R} ∑_{b⊆S} f(pin∪(a∪b))
+  have rhs_split : ∑ c ∈ (restored ∪ residual).powerset, f (pin ∪ c)
+      = ∑ a ∈ restored.powerset, ∑ b ∈ residual.powerset, f (pin ∪ (a ∪ b)) := by
+    rw [← Finset.sum_product' restored.powerset residual.powerset
+      (fun a b => f (pin ∪ (a ∪ b)))]
+    rw [Finset.sum_nbij' (fun ab => ab.1 ∪ ab.2)
+        (fun c => (c ∩ restored, c ∩ residual))]
+    · intro ab hab
+      have h1 : ab.1 ⊆ restored := Finset.mem_powerset.mp (Finset.mem_product.mp hab).1
+      have h2 : ab.2 ⊆ residual := Finset.mem_powerset.mp (Finset.mem_product.mp hab).2
+      exact Finset.mem_powerset.mpr (Finset.union_subset_union h1 h2)
+    · intro c hc
+      exact Finset.mem_product.mpr ⟨Finset.mem_powerset.mpr Finset.inter_subset_right,
+        Finset.mem_powerset.mpr Finset.inter_subset_right⟩
+    · intro ab hab
+      have h1 : ab.1 ⊆ restored := Finset.mem_powerset.mp (Finset.mem_product.mp hab).1
+      have h2 : ab.2 ⊆ residual := Finset.mem_powerset.mp (Finset.mem_product.mp hab).2
+      apply Prod.ext
+      · ext x
+        simp only [Finset.mem_inter, Finset.mem_union]
+        constructor
+        · intro h
+          rcases h with ⟨hmem, hxR⟩
+          rcases hmem with hx1 | hx2
+          · exact hx1
+          · exact False.elim ((Finset.disjoint_left.mp apart hxR) (h2 hx2))
+        · intro hx1
+          exact ⟨Or.inl hx1, h1 hx1⟩
+      · ext x
+        simp only [Finset.mem_inter, Finset.mem_union]
+        constructor
+        · intro h
+          rcases h with ⟨hmem, hxS⟩
+          rcases hmem with hx1 | hx2
+          · exact False.elim ((Finset.disjoint_right.mp apart hxS) (h1 hx1))
+          · exact hx2
+        · intro hx2
+          exact ⟨Or.inr hx2, h2 hx2⟩
+    · intro c hc
+      have hc' : c ⊆ restored ∪ residual := Finset.mem_powerset.mp hc
+      ext x
+      simp only [Finset.mem_union, Finset.mem_inter]
+      constructor
+      · intro h
+        rcases h with h | h
+        · exact h.1
+        · exact h.1
+      · intro hxC
+        rcases Finset.mem_union.mp (hc' hxC) with hxR | hxS
+        · exact Or.inl ⟨hxC, hxR⟩
+        · exact Or.inr ⟨hxC, hxS⟩
+    · intro ab hab
+      rfl
+  rw [rhs_split]
 
 end PvsNPSolver
