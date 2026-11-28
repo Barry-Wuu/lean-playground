@@ -26,6 +26,7 @@ jobs:
         with:
           auto-config: false
           axiom-audit: true
+          axiom-audit-root: "Playground"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
       - name: verify theorem accepted
         run: cat Playground.lean
