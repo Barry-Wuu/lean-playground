@@ -8,10 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-packages-cache: true
-      - name: resolve dependencies and build
+      - name: install elan (official installer)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: verify toolchain
+        run: lean --version && lake --version
+      - name: resolve deps and build
         run: |
           lake update
           lake exe cache get
