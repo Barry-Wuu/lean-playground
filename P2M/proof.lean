@@ -30,8 +30,10 @@ theorem trimmed_cofactorCoeff {I A : Type} [DecidableEq I] [AddCommMonoid A]
       have h3 : residual.card ≤ (restored ∪ residual).card :=
         Finset.card_le_card (Finset.subset_union_right _ _)
       have h4 : pin.card + restored.card + residual.card
-          = pin.card + (restored ∪ residual).card := by
-        rw [Finset.card_union_of_disjoint apart (by simp [Disjoint.symm])]
+          ≤ pin.card + (restored ∪ residual).card := by
+        have : restored.card + residual.card = (restored ∪ residual).card :=
+          (Finset.card_union_of_disjoint _ apart).symm
+        omega
       omega
     rw [valid (pin ∪ a) residual hcard]
   rw [Finset.sum_congr rfl (fun a ha => expand a ha)]
