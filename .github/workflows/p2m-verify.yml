@@ -1,0 +1,40 @@
+name: Prove2Me proof check (Lean 4.33.1 + pinned Mathlib)
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "optional note"
+        required: false
+        default: ""
+
+jobs:
+  p2m-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install elan (pinned toolchain)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: clone pinned Mathlib (0df444a / Lean 4.33.1)
+        run: |
+          git clone --depth 1 --filter=blob:none https://github.com/leanprover-community/mathlib4.git /tmp/mathlib4
+          cd /tmp/mathlib4
+          git fetch --depth 1 origin 0df444a360eaa60ab8c11dca51a86af692955474
+          git checkout 0df444a360eaa60ab8c11dca51a86af692955474
+          cat lean-toolchain
+          elan toolchain install $(sed -n '1p' lean-toolchain)
+          lake exe cache get
+
+      - name: verify P2M/proof.lean in pinned env
+        run: |
+          cp P2M/proof.lean /tmp/mathlib4/P2MProof.lean
+          cd /tmp/mathlib4
+          lean P2MProof.lean
+
+      - name: axiom audit (no sorry / native_decide / custom axioms)
+        run: |
+          grep -nE '\bsorry\b|native_decide|axiom ' P2M/proof.lean && exit 1 || echo "axiom audit clean"
