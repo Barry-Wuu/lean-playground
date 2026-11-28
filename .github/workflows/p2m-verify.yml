@@ -33,7 +33,7 @@ jobs:
         run: |
           cp P2M/proof.lean /tmp/mathlib4/P2MProof.lean
           cd /tmp/mathlib4
-          lean P2MProof.lean
+          lake env lean P2MProof.lean
 
       - name: axiom audit (no sorry / native_decide / custom axioms)
         run: |
