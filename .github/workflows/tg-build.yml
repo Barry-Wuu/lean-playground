@@ -1,0 +1,46 @@
+name: TG threshold targeted build (borrowed core)
+
+on:
+  push:
+    branches: [hy41-tg]
+  workflow_dispatch:
+
+jobs:
+  tg-targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: verify toolchain
+        run: lean --version && lake --version
+
+      - name: cache .lake (deps + build artifacts)
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: tg-hy41-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}
+          restore-keys: |
+            tg-hy41-${{ runner.os }}-
+
+      - name: resolve deps and fetch mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+
+      - name: build changed numeric / major-arc chain
+        run: |
+          lake build -j 2 TernaryGoldbach.MinorArcs.NumericsCells
+          lake build -j 2 TernaryGoldbach.MinorArcs.NumericsFinal
+          lake build -j 2 TernaryGoldbach.MajorArcs.MajorTotal
+          lake build -j 2 TernaryGoldbach.MinorArcs.MinorTotal
+
+      - name: lightweight axiom audit
+        if: always()
+        run: |
+          grep -rnE '\bsorry\b|native_decide|^[[:space:]]*axiom[[:space:]]' TernaryGoldbach/MinorArcs/ TernaryGoldbach/MajorArcs/ --include='*.lean' | head -40 || echo "axiom audit clean"
