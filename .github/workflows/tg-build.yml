@@ -34,11 +34,13 @@ jobs:
           lake exe cache get
 
       - name: build changed numeric / major-arc chain
+        env:
+          LEAN_NUM_THREADS: "1"
         run: |
-          lake build -j 2 TernaryGoldbach.MinorArcs.NumericsCells
-          lake build -j 2 TernaryGoldbach.MinorArcs.NumericsFinal
-          lake build -j 2 TernaryGoldbach.MajorArcs.MajorTotal
-          lake build -j 2 TernaryGoldbach.MinorArcs.MinorTotal
+          lake build TernaryGoldbach.MinorArcs.NumericsCells
+          lake build TernaryGoldbach.MinorArcs.NumericsFinal
+          lake build TernaryGoldbach.MajorArcs.MajorTotal
+          lake build TernaryGoldbach.MinorArcs.MinorTotal
 
       - name: lightweight axiom audit
         if: always()

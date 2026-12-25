@@ -26,7 +26,7 @@ The hypotheses are stated as in the papers or weaker. Where they are used:
   (14.27) and the base gap of the minor arcs; at `q = 1`, RH up to `10⁸` (`Explicit.rh_upto_1e8`) for
   the explicit formulas for `ψ` (`Explicit/`: the Weil-window formula on `[10⁶, 10¹⁷]` and the
   Gaussian-smoothed formula above `10¹⁷`), hence every bound of [H, §2] for `ψ` and `θ`;
-* `binary_goldbach_input`: the small cases `n ≤ 10²⁷` (`Helfgott/SmallCases.lean`), together with a
+* `binary_goldbach_input`: the small cases `n ≤ 7.8·10²⁵` (`Helfgott/SmallCases.lean`), together with a
   prime in `[n − 4·10¹⁸, n − 4]` for `4·10¹⁸ + 3 < n ≤ 10²⁷` from a prime ladder of Proth primes up
   to `10²⁷` that the kernel checks (`Ladder/`). [H, §1.6] takes the ladder from Helfgott–Platt
   (arXiv:1305.3062);

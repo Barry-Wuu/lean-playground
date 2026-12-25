@@ -64,7 +64,7 @@ def BinaryGoldbachInput : Prop := BinaryGoldbachUpTo (4 * 10 ^ 18)
 
 /-- Every odd `n ≥ 10²⁷` is a sum of three primes, given `PlattGRH`. -/
 theorem ternary_goldbach_large_of_hypotheses (hGRH : PlattGRH) :
-    TernaryGoldbachFrom (10 ^ 27) := by
+    TernaryGoldbachFrom (78 * 10 ^ 24) := by
   sorry
 
 /-- The ternary Goldbach conjecture, given the two hypotheses. -/

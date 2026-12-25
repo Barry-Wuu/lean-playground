@@ -21,7 +21,7 @@ differences from [H]; `NOTES.md` has the details.
 | (14.49) minor arcs `≤ 1.00948 x²/κ` | `minor_arcs_input` (`MinorArcs/MinorTotal.lean`) | ✅ with `1.0072`, via repair 3 of Thm 13.2.1 |
 | (14.51) non-prime terms | `nonprime_input` | ✅ with [H]'s `7.3306` (Appendix A sup norms, RSBounds) |
 | final inequality | `final_inequality_crude` (`Helfgott/Numerics.lean`; stated with `35.5 ≥ 7.3306`) | ✅ margin `0.0418 x²/κ` |
-| `N < 10²⁷`: [HP13] | `ternaryGoldbachUpTo_1e27` (`Helfgott/SmallCases.lean`) | ✅ binary Goldbach up to `4·10¹⁸` (`binary_goldbach_input`, the hypothesis `BinaryGoldbachInput`) and a prime in `[n − 4·10¹⁸, n − 4]` from a prime ladder up to `10²⁷` (`Ladder.ladder_prime`, `Ladder/`), checked by the kernel, in place of [HP13]'s |
+| `N < 7.8·10²⁵`: [HP13] | `ternaryGoldbachUpTo_1e27` (`Helfgott/SmallCases.lean`) | ✅ binary Goldbach up to `4·10¹⁸` (`binary_goldbach_input`, the hypothesis `BinaryGoldbachInput`) and a prime in `[n − 4·10¹⁸, n − 4]` from a prime ladder up to `10²⁷` (`Ladder.ladder_prime`, `Ladder/`), checked by the kernel, in place of [HP13]'s |
 
 ## Minor arcs: (14.49) ⟸ Thm 13.2.1
 

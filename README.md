@@ -22,7 +22,7 @@ theorem TernaryGoldbach.ternary_goldbach_large_of_hypotheses (hGRH : PlattGRH) :
     TernaryGoldbachFrom (10 ^ 27)
 ```
 
-(`TernaryGoldbach/MainTheorems.lean`). The large case `n ≥ 10²⁷` does not need binary Goldbach.
+(`TernaryGoldbach/MainTheorems.lean`). The large case `n ≥ 7.8·10²⁵` does not need binary Goldbach.
 Inside the development, the hypotheses are `Fact` instances, restated as the theorems
 `MajorArcs.platt_verification` and `Helfgott.binary_goldbach_input`. Each theorem takes only the
 instances its proof uses (the `unusedSectionVars` linter checks this), so its statement shows what
@@ -34,7 +34,7 @@ it depends on:
 | minor arcs, (14.49) | `Helfgott.minor_arcs_input` | `PlattGRH` |
 | non-prime terms, (14.51) | `Helfgott.nonprime_input` | none |
 | circle identity (14.50); final inequality | `Helfgott.circle_identity_input`; `Helfgott.final_inequality_crude` | none |
-| odd `n < 10²⁷` | `Helfgott.ternaryGoldbachUpTo_1e27` | `BinaryGoldbachInput` |
+| odd `n < 7.8·10²⁵` | `Helfgott.ternaryGoldbachUpTo_1e27` | `BinaryGoldbachInput` |
 
 Ramaré's bound `|∑_{n≤x} μ(n)/n| ≤ 0.03/log x` for `x ≥ 11815` ([H, (2.21)], `RamareMoebius`) is
 proved from `PlattGRH` (`Prelim.ramareMoebius_of_plattGRH`). The proof is Helfgott's formalization
@@ -205,14 +205,14 @@ not needed.
 
 The top level is [H, §14.4] (`Helfgott/Main.lean`).
 
-* **Small cases.** Odd `5 < n ≤ 10²⁷` (`Helfgott/SmallCases.lean`):
+* **Small cases.** Odd `5 < n ≤ 7.8·10²⁵` (`Helfgott/SmallCases.lean`):
   * binary Goldbach up to `4·10¹⁸` ([OeSHP14]; they double-checked `3·10¹⁷`);
   * for `n > 4·10¹⁸ + 3`, a prime `p` with `n − 4·10¹⁸ ≤ p ≤ n − 4` from a prime ladder
     (`Ladder/`): for each `1 ≤ i ≤ 254638308`, a Proth prime `(111616 i − t)·2⁴⁵ + 1`, `0 ≤ t < 2048`,
     certified by `3^((c−1)/2) ≡ −1 (mod c)`. Consecutive rungs are less than `4·10¹⁸ − 4` apart. The
     Lean kernel checks all `2.5·10⁸` rungs (see "The prime ladder" below). Then `n − p` is even and
     at most `4·10¹⁸`.
-* **Large cases.** Odd `n ≥ 10²⁷`, by the circle method with Helfgott's smoothings `η₊` and `η_*`
+* **Large cases.** Odd `n ≥ 7.8·10²⁵`, by the circle method with Helfgott's smoothings `η₊` and `η_*`
   (`CircleMethod.lean`, `Helfgott/`):
   * **major arcs**, [H, (14.27)] with constant `1.049` (`MajorArcs/MajorTotal.lean`). This needs:
     * the explicit formulas for Dirichlet `L`-functions, [H, Props 9.3.2, 9.4.2, 9.5.1], proved in
